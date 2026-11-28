@@ -1,6 +1,6 @@
 cask "tailfuse" do
-  version "0.1.38"
-  sha256 "eac57423666d09ac9ab1cc4c60a2b69fc2fcaa5366ed7c54209f88123a84ded2"
+  version "0.1.39"
+  sha256 "b0dbab1c20527537c24aef9c5c1deee36b4f024fb7a1768443a4ea015bf808e0"
 
   url "https://github.com/ailio-technologies-inc/tailfuse/releases/download/v#{version}/tailfuse-app-v#{version}-macos-universal.zip"
   name "Tailfuse"
