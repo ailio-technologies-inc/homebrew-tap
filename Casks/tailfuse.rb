@@ -5,7 +5,7 @@ cask "tailfuse" do
   url "https://github.com/ailio-technologies-inc/tailfuse/releases/download/v#{version}/tailfuse-app-v#{version}-macos-universal.zip"
   name "Tailfuse"
   desc "Menu bar app for using several Tailscale tailnets at once"
-  homepage "https://tailfuse.com/"
+  homepage "https://tailfuse.ailio.dev/"
 
   livecheck do
     url :url
