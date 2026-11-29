@@ -1,0 +1,29 @@
+# Keeps the binary formulas (gitgate, agentferry) on their projects' latest releases. Every hour, and on demand,
+# scripts/bump-formula.py reads each latest release's minisign-signed SHA256SUMS and rewrites the formula's urls and
+# sha256s; a change is committed to main. The casks (Dagpeek, Tailfuse) are moved by their own release jobs on the cluster.
+name: bump formulas
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [release]
+permissions:
+  contents: write
+concurrency: bump-formulas
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq minisign
+      - run: python3 scripts/bump-formula.py gitgate agentferry
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: commit
+        run: |
+          git diff --quiet && { echo "formulas current"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "$(git diff --name-only | sed 's#Formula/##; s#\.rb##' | while read n; do printf '%s %s ' "$n" "$(grep -m1 -o '/download/v[^/]*' Formula/$n.rb | sed 's#/download/##')"; done)"
+          git push
