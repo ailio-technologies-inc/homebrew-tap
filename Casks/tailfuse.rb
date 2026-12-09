@@ -12,6 +12,10 @@ cask "tailfuse" do
     strategy :github_latest
   end
 
+  # The app updates itself (Tauri's updater, from the release's latest.json), so Homebrew's record
+  # of the installed version falls behind; without this `brew outdated` lists it forever and
+  # `brew upgrade` swaps the bundle under the running app, which keeps the old code until it quits.
+  auto_updates true
   depends_on macos: :ventura
 
   app "Tailfuse.app"
