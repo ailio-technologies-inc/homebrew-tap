@@ -10,7 +10,6 @@ import os, re, subprocess, sys, tempfile
 # The minisign public keys that sign each project's releases (the same keys are in each project's install.sh).
 PROJECTS = {
     'gitgate': ('ailio-technologies-inc/gitgate', 'RWSZ8k7DvU/BRVhnHRGSQGfTm2WtfzJqLoYvJywpK45BTa9HyC1rJ7hE'),
-    'agentferry': ('ailio-technologies-inc/agentferry', 'RWSECLfk6lMi6SK/3wZx91fBlS5s+Kvu9A8AWgOUma/IqtrGoN4EARfp'),
 }
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
