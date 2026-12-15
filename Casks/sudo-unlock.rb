@@ -18,6 +18,16 @@ cask "sudo-unlock" do
   binary "#{appdir}/sudo-unlock.app/Contents/Resources/sudo-unlock"
   binary "#{appdir}/sudo-unlock.app/Contents/Resources/sudo-unlock", target: "sudo-lock"
 
+  # A login-time first evaluation can leave a notarized app launch-disabled while
+  # LaunchServices is still reseeding. Check the installed bundle, then clear its
+  # quarantine so Open at Login does not inherit that stale state. spctl needs the
+  # full Code Signing subsystem, which structured install steps sandbox away.
+  postflight do
+    app = "#{appdir}/sudo-unlock.app"
+    system_command "/usr/sbin/spctl", args: ["--assess", "--type", "execute", app]
+    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", app]
+  end
+
   uninstall_preflight do
     system_command "#{appdir}/sudo-unlock.app/Contents/Resources/sudo-unlock", args: ["lock"], print_stderr: false
   end
