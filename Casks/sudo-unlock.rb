@@ -1,6 +1,6 @@
 cask "sudo-unlock" do
-  version "0.3.1"
-  sha256 "7b2def8ec4ab4ce28e3a985b509d00f395bc3d9439e0cf3f7396fa533d77db86"
+  version "0.4.0"
+  sha256 "945de5b272e4110881a60f45b93bce756316e68fc9b4bfc7fb425fb81bf9d037"
 
   url "https://github.com/ailio-technologies-inc/sudo-unlock/releases/download/v#{version}/sudo-unlock-mac.zip"
   name "sudo-unlock"
