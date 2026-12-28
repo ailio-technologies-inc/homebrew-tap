@@ -1,5 +1,5 @@
 cask "tailfuse" do
-  version "0.1.47"
+  version "0.1.48"
   sha256 ""
 
   url "https://github.com/ailio-technologies-inc/tailfuse/releases/download/v#{version}/tailfuse-app-v#{version}-macos-universal.zip"
